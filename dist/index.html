@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1518">
+  <title>雨林断讯 // RAINLINE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="stages.js" defer></script>
+  <script src="forest.js" defer></script>
+  <script src="encounters.js" defer></script>
+  <script src="corridor.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="arcade">
+    <header class="masthead">
+      <div class="brand"><i aria-hidden="true"></i> RAINLINE <span>雨林断讯</span></div>
+      <div class="utility">
+        <button id="sound" type="button" aria-pressed="true">音效开</button>
+        <button id="fullscreen" type="button">全屏</button>
+      </div>
+    </header>
+    <div class="frame">
+      <section class="screen" aria-label="雨林断讯游戏画面">
+        <canvas id="game" width="960" height="540" aria-label="动作游戏"></canvas>
+        <div class="hud" id="hud" hidden>
+          <div><small id="stageNumber">第 01 / 08 关</small><strong id="stageName">雾谷前哨</strong></div>
+          <div class="score"><small>得分</small><strong id="score">000000</strong><small class="loadout" id="loadout" aria-label="当前武器"></small></div>
+          <div class="reserve"><small>共享生命</small><strong>◆ <span id="lives">03</span></strong></div>
+        </div>
+        <progress class="stage-progress" id="progress" max="1" value="0" aria-label="关卡进度" hidden></progress>
+        <div class="boss-health" id="bossHealth" hidden><span id="bossName"></span><div><i id="bossBar"></i></div></div>
+        <div class="message" id="message" role="status" hidden></div>
+        <div class="overlay title-overlay" id="title">
+          <div class="title-block">
+            <div class="kicker"><span></span> 复古街机 / 横版射击</div>
+            <h1>雨林<span>断讯</span></h1>
+            <p class="english">R A I N L I N E</p>
+            <p class="brief">穿过失联雨林，夺回观测站。</p>
+            <div class="start-buttons">
+              <button class="primary" id="solo" type="button">单人出击</button>
+              <button class="secondary" id="duo" type="button">双人同屏</button>
+            </div>
+            <p class="enter"><kbd>ENTER</kbd> 开始 <span>·</span> 8 关</p>
+          </div>
+          <span class="scene-label">雾谷前哨 / 01</span>
+        </div>
+        <div class="overlay modal-overlay" id="modal" hidden>
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <p class="kicker" id="modalKicker"></p>
+            <h2 id="modalTitle"></h2>
+            <p id="modalText"></p>
+            <div class="start-buttons"><button class="primary" id="continue" type="button"></button><button class="secondary" id="home" type="button">主菜单</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="touch" id="touch" aria-label="触屏控制" hidden>
+      <div class="pad"><button data-key="ArrowUp" aria-label="上">▲</button><button data-key="ArrowLeft" aria-label="左">◀</button><button data-key="ArrowDown" aria-label="下 / 趴下">▼</button><button data-key="ArrowRight" aria-label="右">▶</button></div>
+      <button id="touchPause" aria-label="暂停">Ⅱ</button>
+      <div class="actions"><button data-key="KeyZ" data-code="KeyA">跳</button><button data-key="KeyX" data-code="KeyB">射</button></div>
+    </div>
+    <div class="controls" aria-label="键盘说明">
+      <div><strong class="p1">P1</strong><span><kbd>方向键</kbd> 移动 / 瞄准</span><span><kbd>Z</kbd> 跳</span><span><kbd>X</kbd> 射击</span></div>
+      <div><strong class="p2">P2</strong><span><kbd>W A S D</kbd> 移动 / 瞄准</span><span><kbd>F</kbd> 跳</span><span><kbd>G</kbd> 射击</span></div>
+      <div><span><kbd>↓ / S</kbd> 趴下</span><span><kbd>ESC</kbd> 暂停</span><span><kbd>M</kbd> 音效</span></div>
+    </div>
+  </main>
+</body>
+</html>
